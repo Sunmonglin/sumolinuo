@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="sumolinuo — 一份关于人类如何观看世界的视觉档案。" />
+    <meta name="theme-color" content="#171715" />
+    <link rel="icon" href="logo (1).png" type="image/png" />
+    <title>苏莫利诺</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f3f0ea;
+        --paper-deep: #e9e5dd;
+        --ink: #171715;
+        --muted: #77736b;
+        --line: rgba(23, 23, 21, 0.15);
+        --accent: #a38d5d;
+        --accent-soft: #d8c59d;
+         --serif: "Playfair Display", Georgia, serif;
+         --sans: "DM Sans", Arial, sans-serif;
+         --mono: "DM Mono", monospace;
+         --cjk: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        color: inherit;
+        font: inherit;
+      }
+
+      :focus-visible {
+        outline: 1px solid var(--accent);
+        outline-offset: 5px;
+      }
+
+      .site-header {
+        align-items: center;
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        height: 76px;
+        justify-content: space-between;
+        padding: 0 clamp(24px, 5vw, 80px);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+
+      .brand {
+        align-items: center;
+        display: flex;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        gap: 13px;
+        letter-spacing: 0.12em;
+        text-transform: lowercase;
+      }
+
+      .brand-mark {
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        display: grid;
+        height: 25px;
+        place-items: center;
+        width: 25px;
+      }
+
+      .brand-mark::after {
+        background: var(--ink);
+        border-radius: 50%;
+        content: "";
+        height: 5px;
+        width: 5px;
+      }
+
+      .brand-logo {
+        border-radius: 50%;
+        display: block;
+        flex: 0 0 auto;
+        height: 42px;
+        object-fit: contain;
+        width: 42px;
+      }
+
+      .main-nav {
+        align-items: center;
+        display: flex;
+        gap: clamp(20px, 3vw, 42px);
+      }
+
+      .main-nav a,
+      .menu-button {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: color 180ms ease;
+      }
+
+      .main-nav a:hover,
+      .menu-button:hover {
+        color: var(--ink);
+      }
+
+      .menu-button {
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        padding: 10px 0 10px 10px;
+      }
+
+      .menu-button span {
+        background: currentColor;
+        display: inline-block;
+        height: 1px;
+        margin-left: 9px;
+        position: relative;
+        vertical-align: middle;
+        width: 24px;
+      }
+
+      .menu-button span::after {
+        background: currentColor;
+        content: "";
+        height: 1px;
+        position: absolute;
+        right: 0;
+        top: 5px;
+        width: 15px;
+      }
+
+      .hero {
+        background:
+          radial-gradient(circle at 82% 42%, rgba(216, 197, 157, 0.2), transparent 28%),
+          var(--paper);
+        display: grid;
+        gap: clamp(45px, 8vw, 150px);
+        grid-template-columns: minmax(280px, 0.88fr) minmax(360px, 1.12fr);
+        margin: 0 auto;
+        max-width: 1440px;
+        min-height: 690px;
+        padding: clamp(74px, 11vw, 150px) clamp(24px, 8vw, 125px) clamp(76px, 10vw, 135px);
+      }
+
+      .hero-copy {
+        align-self: center;
+        max-width: 490px;
+        position: relative;
+      }
+
+      .eyebrow {
+        align-items: center;
+        color: var(--muted);
+        display: flex;
+        font-family: var(--mono);
+        font-size: 10px;
+        gap: 12px;
+        letter-spacing: 0.13em;
+        margin: 0 0 31px;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        background: var(--accent);
+        content: "";
+        height: 1px;
+        width: 30px;
+      }
+
+      h1 {
+        font-family: var(--cjk);
+        font-size: clamp(54px, 7vw, 102px);
+        font-weight: 400;
+        letter-spacing: -0.08em;
+        line-height: 0.92;
+        margin: 0;
+      }
+
+      h1 em {
+        color: var(--accent);
+        font-family: var(--cjk);
+        font-style: normal;
+        font-weight: 400;
+      }
+
+      .hero-intro {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 34px 0 35px;
+        max-width: 305px;
+      }
+
+      .primary-link {
+        align-items: center;
+        display: inline-flex;
+        font-family: var(--mono);
+        font-size: 10px;
+        gap: 15px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .primary-link::before {
+        background: var(--accent);
+        content: "";
+        height: 1px;
+        transition: width 180ms ease;
+        width: 0;
+      }
+
+      .primary-link::after {
+        border: solid var(--ink);
+        border-width: 0 1px 1px 0;
+        content: "";
+        display: inline-block;
+        padding: 4px;
+        transform: rotate(-45deg);
+        transition: transform 180ms ease;
+      }
+
+      .primary-link:hover::after {
+        transform: translateX(4px) rotate(-45deg);
+      }
+
+      .primary-link:hover::before {
+        width: 18px;
+      }
+
+      .hero-index {
+        bottom: -32px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 10px;
+        left: 0;
+        position: absolute;
+      }
+
+      .hero-visual {
+        align-self: center;
+        position: relative;
+      }
+
+      .featured-carousel {
+        position: relative;
+      }
+
+      .featured-viewport {
+        cursor: grab;
+        overflow: hidden;
+        padding: 4px 0 8px;
+        touch-action: pan-y;
+        user-select: none;
+        width: 100%;
+      }
+
+      .featured-viewport.is-dragging {
+        cursor: grabbing;
+      }
+
+      .featured-track {
+        align-items: center;
+        display: flex;
+        gap: 16px;
+        will-change: transform;
+      }
+
+      .featured-slide {
+        flex: 0 0 72%;
+        min-width: 0;
+        opacity: 0.38;
+        transform: scale(0.86);
+        transition: opacity 350ms ease, transform 350ms ease;
+      }
+
+      .featured-slide.is-active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .featured-slide .featured-frame {
+        pointer-events: none;
+      }
+
+      .featured-frame {
+        background: var(--paper-deep);
+        aspect-ratio: 4 / 3;
+        height: auto;
+        max-height: none;
+        min-height: 0;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .featured-frame.is-broken::before,
+      .work-image.is-broken::before {
+        color: var(--muted);
+         content: "图片无法加载 / sumolinuo 档案";
+        font-family: var(--mono);
+        font-size: 9px;
+        left: 50%;
+        letter-spacing: 0.08em;
+        position: absolute;
+        text-align: center;
+        text-transform: uppercase;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 80%;
+      }
+
+      .featured-frame::after {
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        content: "";
+        inset: 14px;
+        pointer-events: none;
+        position: absolute;
+      }
+
+      .featured-frame img {
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+        width: 100%;
+      }
+
+      .featured-frame img.hero-mona {
+        object-position: center top;
+      }
+
+      .hero-visual:hover .featured-frame img {
+        transform: scale(1.025);
+      }
+
+      .featured-slide:not(.is-active) .featured-frame img {
+        transform: scale(1);
+      }
+
+      .carousel-button {
+        align-items: center;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        height: 34px;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        transition: background 180ms ease, color 180ms ease;
+        width: 34px;
+        z-index: 3;
+      }
+
+      .carousel-button:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .carousel-button.prev {
+        left: 0;
+      }
+
+      .carousel-button.next {
+        right: 0;
+      }
+
+      .carousel-button::before {
+        border: solid currentColor;
+        border-width: 0 1px 1px 0;
+        content: "";
+        padding: 4px;
+      }
+
+      .carousel-button.prev::before {
+        transform: translateX(2px) rotate(135deg);
+      }
+
+      .carousel-button.next::before {
+        transform: translateX(-2px) rotate(-45deg);
+      }
+
+      .carousel-dots {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 9px;
+      }
+
+      .carousel-dot {
+        background: var(--line);
+        border: 0;
+        border-radius: 50%;
+        cursor: pointer;
+        height: 5px;
+        padding: 0;
+        transition: background 180ms ease, transform 180ms ease;
+        width: 5px;
+      }
+
+      .carousel-dot.active {
+        background: var(--ink);
+        transform: scale(1.35);
+      }
+
+      .art-label {
+        background: var(--paper);
+        bottom: -1px;
+        left: -1px;
+        min-width: 220px;
+        padding: 18px 22px 17px;
+        position: absolute;
+        z-index: 1;
+      }
+
+      .art-label .label-title {
+        font-family: var(--serif);
+        font-size: 18px;
+        letter-spacing: -0.02em;
+      }
+
+      .art-label .label-meta {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.07em;
+        margin-top: 7px;
+        text-transform: uppercase;
+      }
+
+      .art-number {
+        color: var(--paper);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        position: absolute;
+        right: 22px;
+        top: 21px;
+        z-index: 1;
+      }
+
+      .section {
+        border-top: 1px solid var(--line);
+        margin: 0 auto;
+        max-width: 1440px;
+        padding: 27px clamp(24px, 8vw, 125px) 130px;
+      }
+
+      .section-head {
+        align-items: end;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 43px;
+      }
+
+      .section-kicker {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        font-family: var(--serif);
+        font-size: clamp(32px, 4vw, 52px);
+        font-weight: 400;
+        letter-spacing: -0.05em;
+        line-height: 1;
+        margin: 12px 0 0;
+      }
+
+      .collection-count {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+      }
+
+      .filter-bar {
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        gap: 23px;
+        margin-bottom: 29px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-button {
+        background: none;
+        border: 0;
+        color: var(--muted);
+        cursor: pointer;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        padding: 0 0 14px;
+        position: relative;
+        white-space: nowrap;
+      }
+
+      .filter-button::after {
+        background: var(--ink);
+        bottom: -1px;
+        content: "";
+        height: 1px;
+        left: 0;
+        position: absolute;
+        transform: scaleX(0);
+        transition: transform 180ms ease;
+        width: 100%;
+      }
+
+      .filter-button:hover,
+      .filter-button.active {
+        color: var(--ink);
+      }
+
+      .filter-button.active::after {
+        transform: scaleX(1);
+      }
+
+      .works-grid {
+        display: grid;
+        gap: 62px clamp(22px, 3.6vw, 54px);
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .work-card {
+        min-width: 0;
+        transition: transform 220ms ease;
+      }
+
+      .work-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .work-card.hidden {
+        display: none;
+      }
+
+      .work-image {
+        aspect-ratio: 0.82 / 1;
+        background: var(--paper-deep);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .work-image img {
+        height: 100%;
+        object-fit: cover;
+        transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+        width: 100%;
+      }
+
+      .work-card:hover .work-image img {
+        transform: scale(1.035);
+      }
+
+      .work-index {
+        background: var(--paper);
+        font-family: var(--mono);
+        font-size: 9px;
+        left: 0;
+        padding: 11px 13px;
+        position: absolute;
+        top: 0;
+      }
+
+      .work-info {
+        align-items: start;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        gap: 15px;
+        justify-content: space-between;
+        padding: 18px 0 17px;
+      }
+
+      .work-title {
+        font-family: var(--serif);
+        font-size: 19px;
+        letter-spacing: -0.025em;
+        line-height: 1.1;
+      }
+
+      .work-artist {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.05em;
+        line-height: 1.5;
+        margin-top: 8px;
+        text-transform: uppercase;
+      }
+
+      .work-year {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 9px;
+        white-space: nowrap;
+      }
+
+      .lower-note {
+        align-items: center;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 32px;
+        justify-content: space-between;
+        margin-top: 108px;
+        padding-top: 19px;
+      }
+
+      .lower-note p {
+        color: var(--muted);
+        font-family: var(--serif);
+        font-size: clamp(20px, 2.5vw, 32px);
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+        margin: 0;
+        max-width: 600px;
+      }
+
+      .lower-note p span {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.38em;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .footer {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 39px clamp(24px, 8vw, 125px) 34px;
+      }
+
+      .footer-inner {
+        align-items: end;
+        display: flex;
+        justify-content: space-between;
+        margin: 0 auto;
+        max-width: 1190px;
+      }
+
+      .footer .brand-mark {
+        border-color: var(--paper);
+      }
+
+      .footer .brand-mark::after {
+        background: var(--paper);
+      }
+
+      .footer .brand-logo {
+        height: 42px;
+        width: 42px;
+      }
+
+      .footer-meta {
+        color: rgba(243, 240, 234, 0.55);
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.08em;
+        line-height: 1.8;
+        text-align: right;
+        text-transform: uppercase;
+      }
+
+      .menu-panel {
+        background: var(--ink);
+        color: var(--paper);
+        display: grid;
+        inset: 0;
+        opacity: 0;
+        padding: 110px clamp(24px, 8vw, 125px);
+        pointer-events: none;
+        position: fixed;
+        transform: translateY(-12px);
+        transition: opacity 250ms ease, transform 250ms ease;
+        z-index: 10;
+      }
+
+      .menu-panel.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .menu-close {
+        background: none;
+        border: 0;
+        color: var(--paper);
+        cursor: pointer;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        position: absolute;
+        right: clamp(24px, 5vw, 80px);
+        text-transform: uppercase;
+        top: 32px;
+      }
+
+      .menu-panel nav {
+        align-self: center;
+        display: grid;
+        gap: 10px;
+      }
+
+      .menu-panel nav a {
+        font-family: var(--serif);
+        font-size: clamp(42px, 7vw, 86px);
+        letter-spacing: -0.06em;
+        line-height: 0.95;
+        transition: color 180ms ease, padding 180ms ease;
+      }
+
+      .menu-panel nav a:hover {
+        color: var(--accent);
+        padding-left: 12px;
+      }
+
+      .menu-caption {
+        align-self: end;
+        color: rgba(243, 240, 234, 0.52);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        line-height: 1.7;
+        max-width: 280px;
+        text-transform: uppercase;
+      }
+
+      .collection-count[aria-live] {
+        min-width: 55px;
+        text-align: right;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      @media (max-width: 800px) {
+        .main-nav a {
+          display: none;
+        }
+
+        .hero {
+          gap: 70px;
+          grid-template-columns: 1fr;
+          padding-top: 83px;
+        }
+
+        .hero-copy {
+          max-width: 600px;
+        }
+
+        .featured-frame {
+          aspect-ratio: 4 / 3;
+        }
+
+        .works-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 520px) {
+        .site-header {
+          height: 66px;
+        }
+
+        .brand {
+          font-size: 11px;
+        }
+
+        .hero {
+          gap: 55px;
+          min-height: auto;
+          padding-bottom: 90px;
+          padding-top: 73px;
+        }
+
+        h1 {
+          font-size: clamp(55px, 16vw, 78px);
+        }
+
+        .featured-frame {
+          aspect-ratio: 4 / 3;
+        }
+
+        .section {
+          padding-bottom: 95px;
+        }
+
+        .section-head {
+          align-items: start;
+          flex-direction: column;
+          gap: 18px;
+        }
+
+        .works-grid {
+          gap: 40px 14px;
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .work-info {
+          display: block;
+          padding-top: 13px;
+        }
+
+        .work-title {
+          font-size: 16px;
+        }
+
+        .work-year {
+          display: block;
+          margin-top: 7px;
+        }
+
+        .lower-note {
+          align-items: start;
+          flex-direction: column;
+          margin-top: 72px;
+        }
+
+        .footer-inner {
+          align-items: start;
+          flex-direction: column;
+          gap: 35px;
+        }
+
+        .footer-meta {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="sumolinuo 首页">
+        <img class="brand-logo" src="logo (1).png" alt="苏莫利诺 logo" />
+         <span>sumolinuo / 视觉索引</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+          <a href="#collection">作品集</a>
+            <a href="#about">关于 sumolinuo</a>
+          <button class="menu-button" type="button" aria-label="打开菜单" aria-expanded="false">
+          菜单<span aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">sumolinuo / 视觉档案 · 001—2026</p>
+          <h1 id="hero-title">一双发现<br />美的眼睛</h1>
+          <p class="hero-intro">
+            一份关于人类如何观看世界的视觉档案。穿越时代、地域与风格，重新遇见那些改变了我们目光的作品。
+          </p>
+          <a class="primary-link" href="#collection">探索视觉档案</a>
+          <span class="hero-index">向下滚动探索&nbsp;&nbsp;↓</span>
+        </div>
+
+        <div class="hero-visual" aria-label="sumolinuo 精选作品轮播">
+          <div class="featured-carousel" tabindex="0">
+            <div class="featured-viewport">
+              <div class="featured-track">
+                <div class="featured-slide" data-slide="0" aria-hidden="true">
+                  <div class="featured-frame">
+                    <img
+                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/960px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+                      alt="文森特·梵高《星月夜》"
+                    />
+                    <span class="art-number">02 / 06</span>
+                    <div class="art-label">
+                      <div class="label-title">星月夜</div>
+                      <div class="label-meta">文森特·梵高 · 1889 年</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="featured-slide is-active" data-slide="1" aria-hidden="false">
+                  <div class="featured-frame">
+                    <img
+                      class="hero-mona"
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg"
+                      alt="列奥纳多·达·芬奇《蒙娜丽莎》"
+                    />
+                    <span class="art-number">01 / 06</span>
+                    <div class="art-label">
+                      <div class="label-title">蒙娜丽莎</div>
+                      <div class="label-meta">列奥纳多·达·芬奇 · 约 1503 年</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="featured-slide" data-slide="2" aria-hidden="true">
+                  <div class="featured-frame">
+                    <img
+                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/960px-The_Great_Wave_off_Kanagawa.jpg"
+                      alt="葛饰北斋《神奈川冲浪里》"
+                    />
+                    <span class="art-number">03 / 06</span>
+                    <div class="art-label">
+                      <div class="label-title">神奈川冲浪里</div>
+                      <div class="label-meta">葛饰北斋 · 约 1831 年</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-button prev" type="button" aria-label="上一张作品"></button>
+            <button class="carousel-button next" type="button" aria-label="下一张作品"></button>
+            <div class="carousel-dots" role="tablist" aria-label="选择精选作品">
+              <button class="carousel-dot" type="button" role="tab" aria-label="第 1 张作品" aria-selected="false"></button>
+              <button class="carousel-dot active" type="button" role="tab" aria-label="第 2 张作品" aria-selected="true"></button>
+              <button class="carousel-dot" type="button" role="tab" aria-label="第 3 张作品" aria-selected="false"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="collection" aria-labelledby="collection-title">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">精选作品 / 06 幅</div>
+            <h2 id="collection-title">作品集</h2>
+          </div>
+          <div class="collection-count" aria-live="polite">01 — 06</div>
+        </div>
+
+        <div class="filter-bar" aria-label="按时期筛选">
+          <button class="filter-button active" type="button" data-filter="all">全部作品</button>
+          <button class="filter-button" type="button" data-filter="renaissance">文艺复兴</button>
+          <button class="filter-button" type="button" data-filter="modern">现代主义</button>
+          <button class="filter-button" type="button" data-filter="east">东方 / 西方</button>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-card" data-category="renaissance">
+            <div class="work-image">
+              <img
+                loading="lazy"
+                src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg"
+                alt="《蒙娜丽莎》"
+              />
+              <span class="work-index">01</span>
+            </div>
+            <div class="work-info">
+              <div>
+                <div class="work-title">蒙娜丽莎</div>
+                <div class="work-artist">列奥纳多·达·芬奇</div>
+              </div>
+              <div class="work-year">约 1503 年</div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="modern">
+            <div class="work-image">
+              <img
+                loading="lazy"
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/960px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+                alt="《星月夜》"
+              />
+              <span class="work-index">02</span>
+            </div>
+            <div class="work-info">
+              <div>
+                <div class="work-title">星月夜</div>
+                <div class="work-artist">文森特·梵高</div>
+              </div>
+              <div class="work-year">1889 年</div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="east">
+            <div class="work-image">
+              <img
+                loading="lazy"
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/960px-The_Great_Wave_off_Kanagawa.jpg"
+                alt="《神奈川冲浪里》"
+              />
+              <span class="work-index">03</span>
+            </div>
+            <div class="work-info">
+              <div>
+                <div class="work-title">神奈川冲浪里</div>
+                <div class="work-artist">葛饰北斋</div>
+              </div>
+              <div class="work-year">约 1831 年</div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="modern">
+            <div class="work-image">
+              <img
+                loading="lazy"
+                src="https://upload.wikimedia.org/wikipedia/en/d/dd/The_Persistence_of_Memory.jpg"
+                alt="《记忆的永恒》"
+              />
+              <span class="work-index">04</span>
+            </div>
+            <div class="work-info">
+              <div>
+                <div class="work-title">记忆的永恒</div>
+                <div class="work-artist">萨尔瓦多·达利</div>
+              </div>
+              <div class="work-year">1931 年</div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="east">
+            <div class="work-image">
+              <img
+                loading="lazy"
+                src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Meisje_met_de_parel.jpg"
+                alt="《戴珍珠耳环的少女》"
+              />
+              <span class="work-index">05</span>
+            </div>
+            <div class="work-info">
+              <div>
+                <div class="work-title">戴珍珠耳环的少女</div>
+                <div class="work-artist">约翰内斯·维米尔</div>
+              </div>
+              <div class="work-year">约 1665 年</div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="renaissance">
+            <div class="work-image">
+              <img
+                loading="lazy"
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/960px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg"
+                alt="《维纳斯的诞生》"
+              />
+              <span class="work-index">06</span>
+            </div>
+            <div class="work-info">
+              <div>
+                <div class="work-title">维纳斯的诞生</div>
+                <div class="work-artist">桑德罗·波提切利</div>
+              </div>
+              <div class="work-year">约 1485 年</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="lower-note" id="about">
+          <p>每一件杰作，都始于一种观看的方式。<br /><span>sumolinuo 让观看持续发生。</span></p>
+          <a class="primary-link" href="#top">返回顶部</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="brand">
+          <img class="brand-logo" src="logo (1).png" alt="苏莫利诺 logo" />
+          <span>sumolinuo / 视觉索引</span>
+        </div>
+        <div class="footer-meta">一份喧闹图像的安静索引<br />© 2026 · 为好奇的目光而作</div>
+      </div>
+    </footer>
+
+    <div class="menu-panel" aria-hidden="true">
+      <button class="menu-close" type="button">关闭 ×</button>
+      <nav aria-label="菜单导航">
+        <a href="#collection">作品集</a>
+        <a href="#about">关于这个索引</a>
+        <a href="mailto:hello@sumolinuo.com">联系</a>
+      </nav>
+      <div class="menu-caption">sumolinuo 持续构建的档案——跨越世纪、文化与空间，那些始终留在我们心中的图像。</div>
+    </div>
+
+    <script>
+      const filterButtons = document.querySelectorAll('.filter-button');
+      const workCards = document.querySelectorAll('.work-card');
+      const menuButton = document.querySelector('.menu-button');
+      const menuClose = document.querySelector('.menu-close');
+      const menuPanel = document.querySelector('.menu-panel');
+      const menuLinks = document.querySelectorAll('.menu-panel a');
+      const collectionCount = document.querySelector('.collection-count');
+      const menuOpenLabel = menuButton.getAttribute('aria-label');
+      const featuredCarousel = document.querySelector('.featured-carousel');
+      const featuredViewport = document.querySelector('.featured-viewport');
+      const featuredTrack = document.querySelector('.featured-track');
+      const featuredSlides = [...document.querySelectorAll('.featured-slide')];
+      const carouselDots = [...document.querySelectorAll('.carousel-dot')];
+      const previousSlide = document.querySelector('.carousel-button.prev');
+      const nextSlide = document.querySelector('.carousel-button.next');
+      let activeSlide = 1;
+      let dragStartX = 0;
+      let dragBaseOffset = 0;
+      let isDragging = false;
+
+      const getCarouselOffset = (index) => {
+        const slide = featuredSlides[index];
+        return featuredViewport.clientWidth / 2 - slide.offsetLeft - slide.offsetWidth / 2;
+      };
+
+      const updateCarousel = (index, animate = true) => {
+        activeSlide = (index + featuredSlides.length) % featuredSlides.length;
+        featuredTrack.style.transition = animate ? 'transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1)' : 'none';
+        featuredTrack.style.transform = `translate3d(${getCarouselOffset(activeSlide)}px, 0, 0)`;
+
+        featuredSlides.forEach((slide, slideIndex) => {
+          const isActive = slideIndex === activeSlide;
+          slide.classList.toggle('is-active', isActive);
+          slide.setAttribute('aria-hidden', String(!isActive));
+        });
+
+        carouselDots.forEach((dot, dotIndex) => {
+          const isActive = dotIndex === activeSlide;
+          dot.classList.toggle('active', isActive);
+          dot.setAttribute('aria-selected', String(isActive));
+        });
+      };
+
+      const endDrag = (event) => {
+        if (!isDragging) return;
+        isDragging = false;
+        featuredViewport.classList.remove('is-dragging');
+        featuredViewport.releasePointerCapture?.(event.pointerId);
+        const dragDistance = event.clientX - dragStartX;
+        if (Math.abs(dragDistance) > 45) {
+          updateCarousel(activeSlide + (dragDistance < 0 ? 1 : -1));
+        } else {
+          updateCarousel(activeSlide);
+        }
+      };
+
+      featuredViewport.addEventListener('pointerdown', (event) => {
+        isDragging = true;
+        dragStartX = event.clientX;
+        dragBaseOffset = getCarouselOffset(activeSlide);
+        featuredViewport.setPointerCapture(event.pointerId);
+        featuredViewport.classList.add('is-dragging');
+        featuredTrack.style.transition = 'none';
+      });
+
+      featuredViewport.addEventListener('pointermove', (event) => {
+        if (!isDragging) return;
+        featuredTrack.style.transform = `translate3d(${dragBaseOffset + event.clientX - dragStartX}px, 0, 0)`;
+      });
+
+      featuredViewport.addEventListener('pointerup', endDrag);
+      featuredViewport.addEventListener('pointercancel', endDrag);
+      previousSlide.addEventListener('click', () => updateCarousel(activeSlide - 1));
+      nextSlide.addEventListener('click', () => updateCarousel(activeSlide + 1));
+      carouselDots.forEach((dot, index) => dot.addEventListener('click', () => updateCarousel(index)));
+      featuredCarousel.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') updateCarousel(activeSlide - 1);
+        if (event.key === 'ArrowRight') updateCarousel(activeSlide + 1);
+      });
+      window.addEventListener('resize', () => updateCarousel(activeSlide, false));
+      updateCarousel(activeSlide, false);
+
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const filter = button.dataset.filter;
+          let visibleCount = 0;
+
+          filterButtons.forEach((item) => item.classList.toggle('active', item === button));
+          workCards.forEach((card) => {
+            const visible = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !visible);
+            if (visible) visibleCount += 1;
+          });
+
+          collectionCount.textContent = `01 — ${String(visibleCount).padStart(2, '0')}`;
+        });
+      });
+
+      const setMenuState = (open) => {
+        menuPanel.classList.toggle('open', open);
+        menuPanel.setAttribute('aria-hidden', String(!open));
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? '关闭菜单' : menuOpenLabel);
+        document.body.style.overflow = open ? 'hidden' : '';
+        if (open) menuClose.focus();
+        else menuButton.focus();
+      };
+
+      menuButton.addEventListener('click', () => setMenuState(true));
+      menuClose.addEventListener('click', () => setMenuState(false));
+      menuLinks.forEach((link) => link.addEventListener('click', () => setMenuState(false)));
+      menuPanel.addEventListener('click', (event) => {
+        if (event.target === menuPanel) setMenuState(false);
+      });
+
+      document.querySelectorAll('img').forEach((image) => {
+        image.addEventListener('error', () => {
+          const frame = image.closest('.featured-frame, .work-image');
+          image.hidden = true;
+          frame?.classList.add('is-broken');
+        });
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenuState(false);
+      });
+    </script>
+  </body>
+</html>

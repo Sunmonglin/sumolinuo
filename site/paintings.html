@@ -298,6 +298,18 @@
         color: var(--paper);
       }
 
+      .page-button.page-arrow {
+        font-family: var(--sans);
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      .page-button:disabled {
+        background: transparent;
+        color: #b8b4ac;
+        cursor: not-allowed;
+      }
+
       .page-ellipsis {
         color: var(--muted);
       }
@@ -488,6 +500,15 @@
         pagination.replaceChildren();
         if (totalPages <= 1) return;
 
+        const previousButton = document.createElement('button');
+        previousButton.className = 'page-button page-arrow';
+        previousButton.type = 'button';
+        previousButton.textContent = '‹';
+        previousButton.setAttribute('aria-label', '上一页');
+        previousButton.disabled = currentPage === 1;
+        previousButton.addEventListener('click', () => renderPage(currentPage - 1));
+        pagination.appendChild(previousButton);
+
         getPageItems(totalPages).forEach((page) => {
           if (page === 'ellipsis') {
             const ellipsis = document.createElement('span');
@@ -506,6 +527,15 @@
           button.addEventListener('click', () => renderPage(page));
           pagination.appendChild(button);
         });
+
+        const nextButton = document.createElement('button');
+        nextButton.className = 'page-button page-arrow';
+        nextButton.type = 'button';
+        nextButton.textContent = '›';
+        nextButton.setAttribute('aria-label', '下一页');
+        nextButton.disabled = currentPage === totalPages;
+        nextButton.addEventListener('click', () => renderPage(currentPage + 1));
+        pagination.appendChild(nextButton);
       };
 
       const renderPage = (page) => {

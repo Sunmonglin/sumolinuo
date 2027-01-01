@@ -233,13 +233,24 @@
     </main>
 
     <script>
-      const id = Number(new URLSearchParams(window.location.search).get('id'));
+      const params = new URLSearchParams(window.location.search);
+      const archiveId = Number(params.get('id'));
+      const featuredId = Number(params.get('featured'));
+      const featuredPaintings = [
+        { id: 1, title: '蒙娜丽莎', artist: '列奥纳多·达·芬奇', year: '约 1503 年', path: 'images/mona-lisa.jpg' },
+        { id: 2, title: '星月夜', artist: '文森特·梵高', year: '1889 年', path: 'images/starry-night.jpg' },
+        { id: 3, title: '神奈川冲浪里', artist: '葛饰北斋', year: '约 1831 年', path: 'images/great-wave.jpg' },
+        { id: 4, title: '记忆的永恒', artist: '萨尔瓦多·达利', year: '1931 年', path: 'images/persistence-of-memory.jpg' },
+        { id: 5, title: '戴珍珠耳环的少女', artist: '约翰内斯·维米尔', year: '约 1665 年', path: 'images/pearl-earring.jpg' },
+        { id: 6, title: '维纳斯的诞生', artist: '桑德罗·波提切利', year: '约 1485 年', path: 'images/birth-of-venus.jpg' },
+      ];
       const title = document.querySelector('h1');
       const artist = document.querySelector('.detail-artist');
       const image = document.querySelector('.detail-image');
       const fallback = document.querySelector('.detail-image-fallback');
       const number = document.querySelector('.detail-number');
       const detailId = document.querySelector('.detail-id');
+      const year = document.querySelector('.detail-year');
       const previous = document.querySelector('.previous');
       const next = document.querySelector('.next');
       const errorMessage = '这件作品暂时无法找到。';
@@ -258,17 +269,24 @@
           if (!response.ok) throw new Error('catalog unavailable');
           return response.json();
         })
-        .then((paintings) => {
-          const index = paintings.findIndex((painting) => Number(painting.id) === id);
+        .then((archivePaintings) => {
+          const isFeatured = Number.isInteger(featuredId) && featuredId > 0;
+          const paintings = isFeatured ? featuredPaintings : archivePaintings;
+          const requestedId = isFeatured ? featuredId : archiveId;
+          const index = isFeatured
+            ? paintings.findIndex((painting) => painting.id === requestedId)
+            : paintings.findIndex((painting) => Number(painting.id) === requestedId);
           if (index < 0) throw new Error('painting not found');
           const painting = paintings[index];
           const previousPainting = paintings[index - 1];
           const nextPainting = paintings[index + 1];
-          const label = String(painting.id).padStart(4, '0');
+          const label = isFeatured ? `F${String(painting.id).padStart(2, '0')}` : String(painting.id).padStart(4, '0');
+          const detailPrefix = isFeatured ? 'painting?featured=' : 'painting?id=';
 
           document.title = `${painting.title} · 名画仓库`;
           title.textContent = painting.title;
           artist.textContent = painting.artist || '艺术家未知';
+          year.textContent = painting.year || '资料待补充';
           image.src = painting.path;
           image.alt = painting.title;
           number.textContent = label;
@@ -278,9 +296,9 @@
             fallback.style.display = 'flex';
           });
 
-          if (previousPainting) previous.href = `painting?id=${previousPainting.id}`;
+          if (previousPainting) previous.href = `${detailPrefix}${previousPainting.id}`;
           else previous.hidden = true;
-          if (nextPainting) next.href = `painting?id=${nextPainting.id}`;
+          if (nextPainting) next.href = `${detailPrefix}${nextPainting.id}`;
           else next.hidden = true;
         })
         .catch(showError);

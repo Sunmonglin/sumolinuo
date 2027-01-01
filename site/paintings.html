@@ -193,6 +193,7 @@
       }
 
       .painting-card {
+        cursor: pointer;
         min-width: 0;
       }
 
@@ -424,6 +425,19 @@
       const createCard = (painting) => {
         const card = document.createElement('article');
         card.className = 'painting-card';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'link');
+        card.setAttribute('aria-label', `查看《${painting.title}》详情`);
+        const openDetail = () => {
+          window.location.href = `painting?id=${painting.id}`;
+        };
+        card.addEventListener('click', openDetail);
+        card.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openDetail();
+          }
+        });
 
         const imageFrame = document.createElement('div');
         imageFrame.className = 'painting-image';

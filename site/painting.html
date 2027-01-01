@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="苏莫利诺名画仓库作品详情。" />
+    <title>作品详情 · 名画仓库</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f3f0ea;
+        --paper-deep: #e9e5dd;
+        --ink: #171715;
+        --muted: #77736b;
+        --line: rgba(23, 23, 21, 0.15);
+        --accent: #a38d5d;
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "DM Sans", "Microsoft YaHei", Arial, sans-serif;
+        --mono: "DM Mono", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page-header {
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        padding: 25px clamp(24px, 5vw, 80px);
+      }
+
+      .brand,
+      .back-link,
+      .detail-kicker,
+      .detail-artist,
+      .detail-meta,
+      .detail-nav a {
+        font-family: var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .brand {
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .back-link {
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .detail {
+        display: grid;
+        gap: clamp(35px, 7vw, 105px);
+        grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+        margin: 0 auto;
+        max-width: 1440px;
+        min-height: calc(100vh - 150px);
+        padding: clamp(55px, 9vw, 125px) clamp(24px, 8vw, 125px) 100px;
+      }
+
+      .detail-image-wrap {
+        align-self: start;
+        background: var(--paper-deep);
+        min-height: 480px;
+        position: relative;
+      }
+
+      .detail-image {
+        display: block;
+        height: auto;
+        max-height: 78vh;
+        object-fit: contain;
+        width: 100%;
+      }
+
+      .detail-image-fallback {
+        align-items: center;
+        color: var(--muted);
+        display: none;
+        font-family: var(--mono);
+        font-size: 10px;
+        inset: 0;
+        justify-content: center;
+        position: absolute;
+      }
+
+      .detail-copy {
+        align-self: center;
+        max-width: 480px;
+      }
+
+      .detail-kicker {
+        color: var(--muted);
+        font-size: 10px;
+        margin: 0 0 25px;
+      }
+
+      .detail-kicker::before {
+        background: var(--accent);
+        content: "";
+        display: inline-block;
+        height: 1px;
+        margin: 0 12px 3px 0;
+        width: 30px;
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-size: clamp(42px, 6vw, 78px);
+        font-weight: 400;
+        letter-spacing: -0.065em;
+        line-height: 0.98;
+        margin: 0;
+      }
+
+      .detail-artist {
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+        margin: 25px 0 0;
+      }
+
+      .detail-divider {
+        border-top: 1px solid var(--line);
+        margin: 34px 0 20px;
+      }
+
+      .detail-meta {
+        color: var(--muted);
+        font-size: 9px;
+        line-height: 2;
+      }
+
+      .detail-meta strong {
+        color: var(--ink);
+        font-weight: 400;
+      }
+
+      .detail-nav {
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 20px;
+        justify-content: space-between;
+        margin-top: 45px;
+        padding-top: 17px;
+      }
+
+      .detail-nav a {
+        color: var(--muted);
+        font-size: 9px;
+        transition: color 180ms ease;
+      }
+
+      .detail-nav a:hover {
+        color: var(--ink);
+      }
+
+      .detail-error {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 11px;
+        line-height: 1.8;
+      }
+
+      @media (max-width: 760px) {
+        .page-header {
+          padding: 21px 24px;
+        }
+
+        .detail {
+          display: block;
+          padding-top: 45px;
+        }
+
+        .detail-image-wrap {
+          min-height: 0;
+        }
+
+        .detail-copy {
+          margin-top: 45px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page-header">
+      <a class="brand" href="paintings">苏莫利诺 / 名画仓库</a>
+      <a class="back-link" href="paintings">返回名画仓库</a>
+    </header>
+
+    <main class="detail" aria-live="polite">
+      <div class="detail-image-wrap">
+        <img class="detail-image" alt="" />
+        <span class="detail-image-fallback">图片无法加载</span>
+      </div>
+      <section class="detail-copy">
+        <p class="detail-kicker">Masterpiece archive / <span class="detail-number">0000</span></p>
+        <h1>正在读取作品…</h1>
+        <p class="detail-artist"></p>
+        <div class="detail-divider"></div>
+        <div class="detail-meta">
+          <div>创作年代：<strong class="detail-year">资料待补充</strong></div>
+          <div>目录编号：<strong class="detail-id">0000</strong></div>
+        </div>
+        <nav class="detail-nav" aria-label="作品导航">
+          <a class="previous" href="#">← 上一幅</a>
+          <a href="paintings">返回目录</a>
+          <a class="next" href="#">下一幅 →</a>
+        </nav>
+      </section>
+    </main>
+
+    <script>
+      const id = Number(new URLSearchParams(window.location.search).get('id'));
+      const title = document.querySelector('h1');
+      const artist = document.querySelector('.detail-artist');
+      const image = document.querySelector('.detail-image');
+      const fallback = document.querySelector('.detail-image-fallback');
+      const number = document.querySelector('.detail-number');
+      const detailId = document.querySelector('.detail-id');
+      const previous = document.querySelector('.previous');
+      const next = document.querySelector('.next');
+      const errorMessage = '这件作品暂时无法找到。';
+
+      const showError = () => {
+        title.textContent = errorMessage;
+        artist.textContent = '';
+        image.hidden = true;
+        fallback.style.display = 'flex';
+        previous.hidden = true;
+        next.hidden = true;
+      };
+
+      fetch('paintings.json')
+        .then((response) => {
+          if (!response.ok) throw new Error('catalog unavailable');
+          return response.json();
+        })
+        .then((paintings) => {
+          const index = paintings.findIndex((painting) => Number(painting.id) === id);
+          if (index < 0) throw new Error('painting not found');
+          const painting = paintings[index];
+          const previousPainting = paintings[index - 1];
+          const nextPainting = paintings[index + 1];
+          const label = String(painting.id).padStart(4, '0');
+
+          document.title = `${painting.title} · 名画仓库`;
+          title.textContent = painting.title;
+          artist.textContent = painting.artist || '艺术家未知';
+          image.src = painting.path;
+          image.alt = painting.title;
+          number.textContent = label;
+          detailId.textContent = label;
+          image.addEventListener('error', () => {
+            image.hidden = true;
+            fallback.style.display = 'flex';
+          });
+
+          if (previousPainting) previous.href = `painting?id=${previousPainting.id}`;
+          else previous.hidden = true;
+          if (nextPainting) next.href = `painting?id=${nextPainting.id}`;
+          else next.hidden = true;
+        })
+        .catch(showError);
+    </script>
+  </body>
+</html>

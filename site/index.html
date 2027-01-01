@@ -929,7 +929,7 @@
                     <div class="art-label">
                       <div class="label-title">星月夜</div>
                       <div class="label-meta">文森特·梵高 · 1889 年</div>
-                      <a class="art-detail-link" href="painting?id=2">查看作品详情</a>
+                      <a class="art-detail-link" href="painting?featured=2">查看作品详情</a>
                     </div>
                   </div>
                 </div>
@@ -944,7 +944,7 @@
                     <div class="art-label">
                       <div class="label-title">蒙娜丽莎</div>
                       <div class="label-meta">列奥纳多·达·芬奇 · 约 1503 年</div>
-                      <a class="art-detail-link" href="painting?id=1">查看作品详情</a>
+                      <a class="art-detail-link" href="painting?featured=1">查看作品详情</a>
                     </div>
                   </div>
                 </div>
@@ -958,7 +958,7 @@
                     <div class="art-label">
                       <div class="label-title">神奈川冲浪里</div>
                       <div class="label-meta">葛饰北斋 · 约 1831 年</div>
-                      <a class="art-detail-link" href="painting?id=3">查看作品详情</a>
+                      <a class="art-detail-link" href="painting?featured=3">查看作品详情</a>
                     </div>
                   </div>
                 </div>
@@ -1143,7 +1143,7 @@
         card.setAttribute('role', 'link');
         card.setAttribute('aria-label', `查看${card.querySelector('.work-title')?.textContent || '作品'}详情`);
         const openDetail = () => {
-          if (!card.classList.contains('hidden')) window.location.href = `painting?id=${card.dataset.detailId}`;
+          if (!card.classList.contains('hidden')) window.location.href = `painting?featured=${card.dataset.detailId}`;
         };
         card.addEventListener('click', openDetail);
         card.addEventListener('keydown', (event) => {
@@ -1232,7 +1232,7 @@
           }
           const detailId = slide.dataset.detailId;
           if (detailId && !event.target.closest('.art-detail-link')) {
-            window.location.href = `painting?id=${detailId}`;
+            window.location.href = `painting?featured=${detailId}`;
           }
         });
       });

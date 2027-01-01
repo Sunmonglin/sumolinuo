@@ -304,7 +304,7 @@
       }
 
       .featured-slide .featured-frame {
-        pointer-events: none;
+        cursor: pointer;
       }
 
       .featured-frame {
@@ -452,6 +452,26 @@
         letter-spacing: 0.07em;
         margin-top: 7px;
         text-transform: uppercase;
+      }
+
+      .art-detail-link {
+        color: var(--ink);
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.08em;
+        margin-top: 12px;
+        text-transform: uppercase;
+      }
+
+      .art-detail-link::after {
+        content: " ↗";
+        transition: transform 180ms ease;
+      }
+
+      .art-detail-link:hover::after {
+        display: inline-block;
+        transform: translate(3px, -2px);
       }
 
       .art-number {
@@ -898,7 +918,7 @@
           <div class="featured-carousel" tabindex="0">
             <div class="featured-viewport">
               <div class="featured-track">
-                <div class="featured-slide" data-slide="0" aria-hidden="true">
+                <div class="featured-slide" data-slide="0" data-detail-id="2" aria-hidden="true">
                   <div class="featured-frame">
                     <img
                       src="images/starry-night.jpg"
@@ -908,10 +928,11 @@
                     <div class="art-label">
                       <div class="label-title">星月夜</div>
                       <div class="label-meta">文森特·梵高 · 1889 年</div>
+                      <a class="art-detail-link" href="painting?id=2">查看作品详情</a>
                     </div>
                   </div>
                 </div>
-                <div class="featured-slide is-active" data-slide="1" aria-hidden="false">
+                <div class="featured-slide is-active" data-slide="1" data-detail-id="1" aria-hidden="false">
                   <div class="featured-frame">
                     <img
                       class="hero-mona"
@@ -922,10 +943,11 @@
                     <div class="art-label">
                       <div class="label-title">蒙娜丽莎</div>
                       <div class="label-meta">列奥纳多·达·芬奇 · 约 1503 年</div>
+                      <a class="art-detail-link" href="painting?id=1">查看作品详情</a>
                     </div>
                   </div>
                 </div>
-                <div class="featured-slide" data-slide="2" aria-hidden="true">
+                <div class="featured-slide" data-slide="2" data-detail-id="3" aria-hidden="true">
                   <div class="featured-frame">
                     <img
                       src="images/great-wave.jpg"
@@ -935,6 +957,7 @@
                     <div class="art-label">
                       <div class="label-title">神奈川冲浪里</div>
                       <div class="label-meta">葛饰北斋 · 约 1831 年</div>
+                      <a class="art-detail-link" href="painting?id=3">查看作品详情</a>
                     </div>
                   </div>
                 </div>
@@ -1124,6 +1147,7 @@
       let dragStartX = 0;
       let dragBaseOffset = 0;
       let isDragging = false;
+      let wasDragged = false;
 
       const getCarouselOffset = (index) => {
         const slide = featuredSlides[index];
@@ -1163,6 +1187,7 @@
 
       featuredViewport.addEventListener('pointerdown', (event) => {
         isDragging = true;
+        wasDragged = false;
         dragStartX = event.clientX;
         dragBaseOffset = getCarouselOffset(activeSlide);
         featuredViewport.setPointerCapture(event.pointerId);
@@ -1172,6 +1197,7 @@
 
       featuredViewport.addEventListener('pointermove', (event) => {
         if (!isDragging) return;
+        if (Math.abs(event.clientX - dragStartX) > 8) wasDragged = true;
         featuredTrack.style.transform = `translate3d(${dragBaseOffset + event.clientX - dragStartX}px, 0, 0)`;
       });
 
@@ -1180,6 +1206,18 @@
       previousSlide.addEventListener('click', () => updateCarousel(activeSlide - 1));
       nextSlide.addEventListener('click', () => updateCarousel(activeSlide + 1));
       carouselDots.forEach((dot, index) => dot.addEventListener('click', () => updateCarousel(index)));
+      featuredSlides.forEach((slide) => {
+        slide.addEventListener('click', (event) => {
+          if (wasDragged) {
+            event.preventDefault();
+            return;
+          }
+          const detailId = slide.dataset.detailId;
+          if (detailId && !event.target.closest('.art-detail-link')) {
+            window.location.href = `painting?id=${detailId}`;
+          }
+        });
+      });
       featuredCarousel.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowLeft') updateCarousel(activeSlide - 1);
         if (event.key === 'ArrowRight') updateCarousel(activeSlide + 1);

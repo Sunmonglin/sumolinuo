@@ -578,6 +578,7 @@
       }
 
       .work-card {
+        cursor: pointer;
         min-width: 0;
         transition: transform 220ms ease;
       }
@@ -991,7 +992,7 @@
         </div>
 
         <div class="works-grid">
-          <article class="work-card" data-category="renaissance">
+          <article class="work-card" data-category="renaissance" data-detail-id="1">
             <div class="work-image">
               <img
                 loading="lazy"
@@ -1009,7 +1010,7 @@
             </div>
           </article>
 
-          <article class="work-card" data-category="modern">
+          <article class="work-card" data-category="modern" data-detail-id="2">
             <div class="work-image">
               <img
                 loading="lazy"
@@ -1027,7 +1028,7 @@
             </div>
           </article>
 
-          <article class="work-card" data-category="east">
+          <article class="work-card" data-category="east" data-detail-id="3">
             <div class="work-image">
               <img
                 loading="lazy"
@@ -1045,7 +1046,7 @@
             </div>
           </article>
 
-          <article class="work-card" data-category="modern">
+          <article class="work-card" data-category="modern" data-detail-id="4">
             <div class="work-image">
               <img
                 loading="lazy"
@@ -1063,7 +1064,7 @@
             </div>
           </article>
 
-          <article class="work-card" data-category="east">
+          <article class="work-card" data-category="east" data-detail-id="5">
             <div class="work-image">
               <img
                 loading="lazy"
@@ -1081,7 +1082,7 @@
             </div>
           </article>
 
-          <article class="work-card" data-category="renaissance">
+          <article class="work-card" data-category="renaissance" data-detail-id="6">
             <div class="work-image">
               <img
                 loading="lazy"
@@ -1136,6 +1137,23 @@
       const menuLinks = document.querySelectorAll('.menu-panel a');
       const collectionCount = document.querySelector('.collection-count');
       const menuOpenLabel = menuButton.getAttribute('aria-label');
+
+      workCards.forEach((card) => {
+        card.tabIndex = 0;
+        card.setAttribute('role', 'link');
+        card.setAttribute('aria-label', `查看${card.querySelector('.work-title')?.textContent || '作品'}详情`);
+        const openDetail = () => {
+          if (!card.classList.contains('hidden')) window.location.href = `painting?id=${card.dataset.detailId}`;
+        };
+        card.addEventListener('click', openDetail);
+        card.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openDetail();
+          }
+        });
+      });
+
       const featuredCarousel = document.querySelector('.featured-carousel');
       const featuredViewport = document.querySelector('.featured-viewport');
       const featuredTrack = document.querySelector('.featured-track');

@@ -69,7 +69,6 @@
       .eyebrow,
       .result-count,
       .search-label,
-      .load-more,
       .painting-artist {
         font-family: var(--mono);
         letter-spacing: 0.08em;
@@ -260,23 +259,46 @@
         margin-top: 10px;
       }
 
-      .load-more-wrap {
+      .pagination-wrap {
         padding: 0 clamp(24px, 8vw, 125px) 130px;
         text-align: center;
       }
 
-      .load-more {
-        background: transparent;
-        border: 1px solid var(--ink);
-        cursor: pointer;
+      .pagination {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        justify-content: center;
+      }
+
+      .page-button,
+      .page-ellipsis {
+        align-items: center;
+        display: inline-flex;
+        font-family: var(--mono);
         font-size: 10px;
-        padding: 14px 25px;
+        height: 32px;
+        justify-content: center;
+        min-width: 32px;
+      }
+
+      .page-button {
+        background: transparent;
+        border: 1px solid var(--line);
+        cursor: pointer;
+        padding: 0 8px;
         transition: background 180ms ease, color 180ms ease;
       }
 
-      .load-more:hover {
+      .page-button:hover,
+      .page-button.active {
         background: var(--ink);
         color: var(--paper);
+      }
+
+      .page-ellipsis {
+        color: var(--muted);
       }
 
       .empty-state {
@@ -373,8 +395,8 @@
         <p class="empty-state">没有找到匹配的作品</p>
       </section>
 
-      <div class="load-more-wrap">
-        <button class="load-more" type="button">加载更多作品</button>
+      <div class="pagination-wrap">
+        <nav class="pagination" aria-label="作品分页"></nav>
       </div>
     </main>
 
@@ -390,12 +412,12 @@
       const searchInput = document.querySelector('#search-input');
       const clearSearch = document.querySelector('.clear-search');
       const resultCount = document.querySelector('.result-count');
-      const loadMore = document.querySelector('.load-more');
+      const pagination = document.querySelector('.pagination');
       const emptyState = document.querySelector('.empty-state');
       const pageSize = 48;
       let paintings = [];
       let filteredPaintings = [];
-      let visibleCount = 0;
+      let currentPage = 1;
 
       const normalize = (value) => String(value || '').toLocaleLowerCase().replace(/\s+/g, '');
 
@@ -441,20 +463,52 @@
         return card;
       };
 
-      const render = (reset = false) => {
-        if (reset) {
-          gallery.replaceChildren(emptyState);
-          visibleCount = 0;
-        }
+      const getPageItems = (totalPages) => {
+        if (totalPages <= 8) return Array.from({ length: totalPages }, (_, index) => index + 1);
+        if (currentPage <= 6) return [1, 2, 3, 4, 5, 6, 'ellipsis', totalPages];
+        if (currentPage >= totalPages - 4) return [1, 'ellipsis', totalPages - 5, totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+        return [1, 'ellipsis', currentPage - 1, currentPage, currentPage + 1, 'ellipsis', totalPages];
+      };
 
-        const nextBatch = filteredPaintings.slice(visibleCount, visibleCount + pageSize);
-        nextBatch.forEach((painting) => gallery.appendChild(createCard(painting)));
-        visibleCount += nextBatch.length;
+      const renderPagination = (totalPages) => {
+        pagination.replaceChildren();
+        if (totalPages <= 1) return;
+
+        getPageItems(totalPages).forEach((page) => {
+          if (page === 'ellipsis') {
+            const ellipsis = document.createElement('span');
+            ellipsis.className = 'page-ellipsis';
+            ellipsis.textContent = '…';
+            pagination.appendChild(ellipsis);
+            return;
+          }
+
+          const button = document.createElement('button');
+          button.className = `page-button${page === currentPage ? ' active' : ''}`;
+          button.type = 'button';
+          button.textContent = page;
+          button.setAttribute('aria-label', `第 ${page} 页`);
+          button.setAttribute('aria-current', page === currentPage ? 'page' : 'false');
+          button.addEventListener('click', () => renderPage(page));
+          pagination.appendChild(button);
+        });
+      };
+
+      const renderPage = (page) => {
+        const totalPages = Math.max(1, Math.ceil(filteredPaintings.length / pageSize));
+        currentPage = Math.min(Math.max(page, 1), totalPages);
+        gallery.replaceChildren(emptyState);
+        const start = (currentPage - 1) * pageSize;
+        const pageItems = filteredPaintings.slice(start, start + pageSize);
+        pageItems.forEach((painting) => gallery.appendChild(createCard(painting)));
 
         const hasResults = filteredPaintings.length > 0;
         emptyState.style.display = hasResults ? 'none' : 'block';
-        loadMore.hidden = visibleCount >= filteredPaintings.length;
-        resultCount.textContent = `${filteredPaintings.length.toLocaleString()} / ${paintings.length.toLocaleString()} 件作品`;
+        const end = Math.min(start + pageItems.length, filteredPaintings.length);
+        resultCount.textContent = hasResults
+          ? `${start + 1}–${end} / ${filteredPaintings.length.toLocaleString()} 件作品`
+          : `0 / ${paintings.length.toLocaleString()} 件作品`;
+        renderPagination(totalPages);
       };
 
       const applySearch = () => {
@@ -462,7 +516,7 @@
         filteredPaintings = query
           ? paintings.filter((painting) => normalize(`${painting.title}${painting.artist}${painting.filename}`).includes(query))
           : paintings;
-        render(true);
+        renderPage(1);
       };
 
       fetch('paintings.json')
@@ -473,13 +527,13 @@
         .then((data) => {
           paintings = data;
           filteredPaintings = paintings;
-          render(true);
+          renderPage(1);
         })
         .catch(() => {
           resultCount.textContent = '作品目录暂时无法加载';
           emptyState.textContent = '作品目录暂时无法加载';
           emptyState.style.display = 'block';
-          loadMore.hidden = true;
+          pagination.replaceChildren();
         });
 
       searchInput.addEventListener('input', applySearch);
@@ -488,7 +542,6 @@
         searchInput.focus();
         applySearch();
       });
-      loadMore.addEventListener('click', () => render(false));
     </script>
   </body>
 </html>
